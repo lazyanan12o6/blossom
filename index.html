@@ -464,7 +464,7 @@ function cycleRows(m, year) {
 const DATA_KEY = 'blossom:data';
 const UI_KEY = 'blossom:ui';
 // semantic version: big rework . new feature . small fix
-const VERSION = { label: '1.3.2', date: '2026.10.16' };
+const VERSION = { label: '1.3.3', date: '2026.11.30' };
 const DEFAULT_SETTINGS = { mode: 'auto', period: 5, cycle: 28 };
 function seedData() { return { v: 1, theme: null, lastBackup: null, periods: [], logs: {}, settings: Object.assign({}, DEFAULT_SETTINGS) }; }
 function cleanLog(l) {
@@ -722,7 +722,6 @@ function FlowerText({ m, info, date, mode }) {
   const c = PH[info.phase].color;
   // a predicted period day that hasn't been marked
   const predMen = info.pred && info.phase === 'men';
-  const sub = info.pred ? '預計經期' : info.phase === 'men' ? '本次經期' : '上次經期';
   return html`<${React.Fragment}>
     <span className="f-txt f-phase" style=${{ color: c }}>${predMen ? '預計經期' : PH[info.phase].name}</span>
     <span className="f-txt f-day">第<b>${info.day}</b>天</span>
@@ -730,7 +729,7 @@ function FlowerText({ m, info, date, mode }) {
       ? html`<span className="f-txt f-date f-swap"><b>${+date.slice(5, 7)}</b>月 <b>${+date.slice(8)}</b>日</span>`
       : predMen
         ? html`<span className="f-txt f-sub f-one">${md(info.cs)}－${md(info.pe)}</span>`
-        : html`<span className="f-txt f-sub">${sub}<br />${md(info.cs)} 開始</span>`}
+        : html`<span className="f-txt f-sub">下次經期<br />${md(info.N)} 開始</span>`}
   </${React.Fragment}>`;
 }
 // both glows are always there; the one for the current phase fades in
