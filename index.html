@@ -72,9 +72,21 @@ body{background:var(--bg);color:var(--ink);font-family:var(--f-ui);transition:ba
 button{font-family:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 button:disabled{cursor:default}
 button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
-#app{max-width:430px;margin:0 auto;padding-inline:24px;box-sizing:border-box;overflow-x:hidden;min-height:100%}
-.screen{padding-block:28px 56px;display:flex;flex-direction:column;gap:26px}
-.screen.tight{gap:16px}
+#app{max-width:430px;margin:0 auto;padding-inline:24px;box-sizing:border-box;overflow-x:hidden;overflow-x:clip;min-height:100%}
+.screen{--gap:26px;padding-block:0 56px;display:flex;flex-direction:column;gap:var(--gap)}
+.screen.tight{--gap:16px}
+/* sticky head: the header (and the Main/Month/Year tabs) stay at the top while the page scrolls.
+   - #app uses overflow-x:clip (hidden would make it its own scroll box, and the head would stick to that instead)
+   - the page's 28px top padding lives on the head; the negative margins pull it over the safe area and the side padding so its background covers the full width
+   - below it, a fade as tall as the gap to the first block: at rest it only covers empty space, so nothing looks different */
+.head{position:sticky;top:0;z-index:4;
+  margin:calc(-1 * env(safe-area-inset-top,0px)) -24px 0;
+  padding:calc(28px + env(safe-area-inset-top,0px)) 24px 0;
+  display:flex;flex-direction:column;gap:var(--gap);
+  background-color:var(--bg);transition:background-color .5s ease}
+.head::after{content:'';position:absolute;left:0;right:0;top:100%;height:var(--gap);pointer-events:none;
+  background-color:var(--bg);transition:background-color .5s ease;
+  -webkit-mask-image:linear-gradient(to bottom,#000,transparent);mask-image:linear-gradient(to bottom,#000,transparent)}
 
 /* header */
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -464,7 +476,7 @@ function cycleRows(m, year) {
 const DATA_KEY = 'blossom:data';
 const UI_KEY = 'blossom:ui';
 // semantic version: big rework . new feature . small fix
-const VERSION = { label: '1.3.3', date: '2026.11.30' };
+const VERSION = { label: '1.3.4', date: '2026.12.01' };
 const DEFAULT_SETTINGS = { mode: 'auto', period: 5, cycle: 28 };
 function seedData() { return { v: 1, theme: null, lastBackup: null, periods: [], logs: {}, settings: Object.assign({}, DEFAULT_SETTINGS) }; }
 function cleanLog(l) {
@@ -774,10 +786,12 @@ function Home(p) {
     openRecord(sel);
   };
   return html`<div className=${'screen' + (leaving ? ' m-leave' : '') + (anim === 'from-rec' ? ' from-rec' : '')}>
-    <${Header} toggleTheme=${toggleTheme} right=${html`<button className="iconbtn bl" aria-label="打開設定" onClick=${openSettings}><${Icon} name="menu" /></button>`} />
-    <nav className="tabs">
-      ${VIEWS.map((v, i) => html`<button key=${v} className="tab bl" aria-pressed=${view === v ? 'true' : 'false'} onClick=${() => setView(v)}>${['Main', 'Month', 'Year'][i]}</button>`)}
-    </nav>
+    <div className="head">
+      <${Header} toggleTheme=${toggleTheme} right=${html`<button className="iconbtn bl" aria-label="打開設定" onClick=${openSettings}><${Icon} name="menu" /></button>`} />
+      <nav className="tabs">
+        ${VIEWS.map((v, i) => html`<button key=${v} className="tab bl" aria-pressed=${view === v ? 'true' : 'false'} onClick=${() => setView(v)}>${['Main', 'Month', 'Year'][i]}</button>`)}
+      </nav>
+    </div>
     <div className="stage">
       <div className="pcard" style=${{ background: cardBg(color) }}>
         <${WeekStrip} m=${m} sel=${sel} setSel=${setSel} today=${today} cardPhase=${phase} onMark=${markDay} pop=${pop} />
@@ -853,7 +867,9 @@ function Record({ store, date, toggleTheme, onDone, leaving, showToast }) {
   const info = dayInfo(m, date);
   const phase = info ? info.phase : 'men';
   return html`<div className=${'screen ' + (leaving ? 'rec-out' : 'rec-in')}>
-    <${Header} toggleTheme=${toggleTheme} right=${html`<button className="iconbtn" aria-hidden="true" tabIndex="-1" style=${{ pointerEvents: 'none' }}><${Icon} name="menu" /></button>`} />
+    <div className="head">
+      <${Header} toggleTheme=${toggleTheme} right=${html`<button className="iconbtn" aria-hidden="true" tabIndex="-1" style=${{ pointerEvents: 'none' }}><${Icon} name="menu" /></button>`} />
+    </div>
     <div style=${{ height: '8px' }}></div>
     <div className="stage" style=${{ height: 'auto' }}>
       <div className="pcard" style=${{ background: cardBg(PH[phase].color) }}></div>
@@ -911,10 +927,12 @@ function Month({ store, today, toggleTheme, openSettings, view, setView, mOff, s
   if (selInfo && selInfo.per === 'pred') futureText = '預計經期第 ' + selInfo.day + ' 天';
   else if (selInfo && selInfo.ovu) futureText = '預計是排卵期';
   return html`<div className="screen">
-    <${Header} toggleTheme=${toggleTheme} right=${html`<button className="iconbtn bl" aria-label="打開設定" onClick=${openSettings}><${Icon} name="menu" /></button>`} />
-    <nav className="tabs">
-      ${VIEWS.map((v, i) => html`<button key=${v} className="tab bl" aria-pressed=${view === v ? 'true' : 'false'} onClick=${() => setView(v)}>${['Main', 'Month', 'Year'][i]}</button>`)}
-    </nav>
+    <div className="head">
+      <${Header} toggleTheme=${toggleTheme} right=${html`<button className="iconbtn bl" aria-label="打開設定" onClick=${openSettings}><${Icon} name="menu" /></button>`} />
+      <nav className="tabs">
+        ${VIEWS.map((v, i) => html`<button key=${v} className="tab bl" aria-pressed=${view === v ? 'true' : 'false'} onClick=${() => setView(v)}>${['Main', 'Month', 'Year'][i]}</button>`)}
+      </nav>
+    </div>
     <section className="calcard" onPointerDown=${swDown} onPointerUp=${swUp}>
       <div className="cal-head">
         <button className="arrow bl" aria-label="上個月" onClick=${() => shiftMonth(-1)}><${Icon} name="left" /></button>
@@ -948,10 +966,12 @@ function Year({ store, today, toggleTheme, openSettings, view, setView, year, se
     return parts.join('・');
   };
   return html`<div className="screen">
-    <${Header} toggleTheme=${toggleTheme} right=${html`<button className="iconbtn bl" aria-label="打開設定" onClick=${openSettings}><${Icon} name="menu" /></button>`} />
-    <nav className="tabs">
-      ${VIEWS.map((v, i) => html`<button key=${v} className="tab bl" aria-pressed=${view === v ? 'true' : 'false'} onClick=${() => setView(v)}>${['Main', 'Month', 'Year'][i]}</button>`)}
-    </nav>
+    <div className="head">
+      <${Header} toggleTheme=${toggleTheme} right=${html`<button className="iconbtn bl" aria-label="打開設定" onClick=${openSettings}><${Icon} name="menu" /></button>`} />
+      <nav className="tabs">
+        ${VIEWS.map((v, i) => html`<button key=${v} className="tab bl" aria-pressed=${view === v ? 'true' : 'false'} onClick=${() => setView(v)}>${['Main', 'Month', 'Year'][i]}</button>`)}
+      </nav>
+    </div>
     <div className="ysum" aria-label=${'平均經期 ' + (avgP || '—') + ' 天，平均週期 ' + (avgC || '—') + ' 天'}>
       <div className="circ"></div>
       <div className="yv" style=${{ left: 'calc(50% - 10.3px)', top: '44px' }}>
@@ -993,7 +1013,9 @@ function Settings({ store, onClose, onBackup, onPickRestore, toggleTheme, openCy
   const last = store.data.lastBackup;
   const stale = !last || (Date.now() - new Date(last).getTime()) > 14 * 864e5;
   return html`<div className="screen tight">
-    <${Header} toggleTheme=${toggleTheme} right=${html`<button className="iconbtn bl" aria-label="關閉設定" onClick=${onClose}><${Icon} name="close" /></button>`} />
+    <div className="head">
+      <${Header} toggleTheme=${toggleTheme} right=${html`<button className="iconbtn bl" aria-label="關閉設定" onClick=${onClose}><${Icon} name="close" /></button>`} />
+    </div>
     <div className="setlist" style=${{ marginTop: '10px' }}>
       <button className="setrow bl soft" onClick=${onBackup}>
         <span className="set-icon" style=${{ color: stale ? 'var(--danger)' : 'var(--brand)' }}><${Icon} name=${stale ? 'cloudUp' : 'cloudOk'} /></span>
@@ -1036,7 +1058,9 @@ function CycleSettings({ store, onClose, toggleTheme }) {
     </div>`;
   };
   return html`<div className="screen tight">
-    <${Header} toggleTheme=${toggleTheme} right=${html`<button className="iconbtn bl" aria-label="回到設定" onClick=${onClose}><${Icon} name="close" /></button>`} />
+    <div className="head">
+      <${Header} toggleTheme=${toggleTheme} right=${html`<button className="iconbtn bl" aria-label="回到設定" onClick=${onClose}><${Icon} name="close" /></button>`} />
+    </div>
     <button className="setrow cyc-auto bl soft" style=${{ marginTop: '10px' }} aria-pressed=${auto ? 'true' : 'false'}
       onClick=${() => store.setSettings(auto ? { mode: 'manual', period: cur.period, cycle: cur.cycle } : { mode: 'auto' })}>
       <span className="set-title">依紀錄自動計算</span>
