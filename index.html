@@ -21,7 +21,7 @@
 @font-face{font-family:'Poppins';font-weight:500;font-style:normal;font-display:swap;src:url(fonts/poppins-latin-500-normal.woff2) format('woff2')}
 /* Layout: one phone-width column on a warm grey ground; one colour means one thing (pink = period, yellow = ovulation) */
 :root{
-  --bg:#eeeeeb; --surface:#ffffff; --ink:#323232; --muted:#75746e; --ring:#adaca5; --track:#eeeeeb; --bud:#eeeeeb;
+  --bg:#eeeeeb; --surface:#ffffff; --ink:#323232; --muted:#75746e; --ring:#adaca5; --track:#eeeeeb; --bud:#eeeeeb; --poop:#a0785a;
   --brand:#f48292; --on-brand:#ffffff; --danger:#c9505b; --scrim:rgba(50,50,50,.35);
   --card-mix:100%; --glow-op:1; --glow-s:1;
   --f-ui:'Montserrat','PingFang TC','Noto Sans TC',system-ui,sans-serif;
@@ -30,21 +30,21 @@
 /* dark mode is provisional: same neutrals as Slow Growing until the dark palette is designed */
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#323232; --surface:#424242; --ink:#eeeeeb; --muted:#b3b2ab; --ring:#8f8e88; --track:#383838; --bud:#565654;
+    --bg:#323232; --surface:#424242; --ink:#eeeeeb; --muted:#b3b2ab; --ring:#8f8e88; --track:#383838; --bud:#565654; --poop:#c9a27e;
     --danger:#ec8a93; --scrim:rgba(0,0,0,.5); --card-mix:78%; --glow-op:.4; --glow-s:.86; color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#323232; --surface:#424242; --ink:#eeeeeb; --muted:#b3b2ab; --ring:#8f8e88; --track:#383838; --bud:#565654;
+  --bg:#323232; --surface:#424242; --ink:#eeeeeb; --muted:#b3b2ab; --ring:#8f8e88; --track:#383838; --bud:#565654; --poop:#c9a27e;
   --danger:#ec8a93; --scrim:rgba(0,0,0,.5); --card-mix:78%; --glow-op:.4; --glow-s:.86; color-scheme:dark;
 }
 /* the logo switch inside the app wins over the system setting */
 :root[data-app="light"]{
-  --bg:#eeeeeb; --surface:#ffffff; --ink:#323232; --muted:#75746e; --ring:#adaca5; --track:#eeeeeb; --bud:#eeeeeb;
+  --bg:#eeeeeb; --surface:#ffffff; --ink:#323232; --muted:#75746e; --ring:#adaca5; --track:#eeeeeb; --bud:#eeeeeb; --poop:#a0785a;
   --danger:#c9505b; --scrim:rgba(50,50,50,.35); --card-mix:100%; --glow-op:1; --glow-s:1; color-scheme:light;
 }
 :root[data-app="dark"]{
-  --bg:#323232; --surface:#424242; --ink:#eeeeeb; --muted:#b3b2ab; --ring:#8f8e88; --track:#383838; --bud:#565654;
+  --bg:#323232; --surface:#424242; --ink:#eeeeeb; --muted:#b3b2ab; --ring:#8f8e88; --track:#383838; --bud:#565654; --poop:#c9a27e;
   --danger:#ec8a93; --scrim:rgba(0,0,0,.5); --card-mix:78%; --glow-op:.4; --glow-s:.86; color-scheme:dark;
 }
 
@@ -61,10 +61,11 @@ html.lock,html.lock body{height:100%;overflow:hidden}
 @property --ring{syntax:'<color>';inherits:true;initial-value:#adaca5}
 @property --track{syntax:'<color>';inherits:true;initial-value:#eeeeeb}
 @property --bud{syntax:'<color>';inherits:true;initial-value:#eeeeeb}
+@property --poop{syntax:'<color>';inherits:true;initial-value:#a0785a}
 @property --card-mix{syntax:'<percentage>';inherits:true;initial-value:100%}
 @property --glow-op{syntax:'<number>';inherits:true;initial-value:1}
 @property --glow-s{syntax:'<number>';inherits:true;initial-value:1}
-html.theming{transition:--bg .5s ease,--surface .5s ease,--ink .5s ease,--muted .5s ease,--ring .5s ease,--track .5s ease,--bud .5s ease,--card-mix .5s ease,--glow-op .5s ease,--glow-s .5s ease}
+html.theming{transition:--bg .5s ease,--surface .5s ease,--ink .5s ease,--muted .5s ease,--ring .5s ease,--track .5s ease,--bud .5s ease,--poop .5s ease,--card-mix .5s ease,--glow-op .5s ease,--glow-s .5s ease}
 html.theming *,html.theming *::before,html.theming *::after{transition:none!important}
 body{-webkit-touch-callout:none;padding-top:env(safe-area-inset-top,0px);-webkit-user-select:none;user-select:none;touch-action:manipulation}
 input,textarea{-webkit-user-select:text;user-select:text}
@@ -146,20 +147,20 @@ h1{margin:0;font-size:24px;font-weight:700;letter-spacing:.06em;white-space:nowr
 .sday.sel .mk{top:66px}
 
 /* quick record cards: a card splits into its options, and the options fold back the same way */
-.qrow{display:flex;justify-content:center;gap:14px;margin-top:-2px}
+.qrow{display:flex;justify-content:center;gap:9px;margin-top:-2px}
 /* each card keeps its own layer: the row starts on a half pixel, and switching layers mid-fade nudged the flower 1px */
-.qcard{position:relative;width:90px;height:115px;flex-shrink:0;will-change:transform}
-.qbase{position:absolute;inset:0;border:none;padding:0;border-radius:45px;background:var(--surface);color:var(--ink);transition:background-color .15s ease .55s}
+.qcard{position:relative;width:75px;height:115px;flex-shrink:0;will-change:transform}
+.qbase{position:absolute;inset:0;border:none;padding:0;border-radius:37.5px;background:var(--surface);color:var(--ink);transition:background-color .15s ease .55s}
 .qcard.open .qbase{background-color:transparent;transition-delay:0s}
 .qin{position:absolute;inset:0;transition:opacity .25s ease .45s}
 .qcard.open .qin{opacity:0;transition-delay:0s;transition-duration:.18s}
 .q-title{position:absolute;left:0;right:0;top:23px;font-size:12px;font-weight:500;letter-spacing:.1em;line-height:14px;text-align:center}
-.q-flower{position:absolute;left:31px;top:46px;width:27.4px;height:27.6px}
+.q-flower{position:absolute;left:24px;top:46px;width:27.4px;height:27.6px}
 .q-flower svg{width:100%;height:100%;display:block;overflow:visible}
 .q-flower path{transition:fill .35s ease}
 .q-val{position:absolute;left:0;right:0;top:87px;font-size:9px;letter-spacing:.1em;line-height:12px;text-align:center;color:var(--ink)}
 .q-plus{position:absolute;left:50%;top:86.5px;margin-left:-6px;color:var(--ring)}
-.qopt{position:absolute;left:0;width:90px;border:none;padding:0;background:var(--surface);color:var(--ink);font-size:12px;font-weight:500;letter-spacing:.1em;
+.qopt{position:absolute;left:0;width:75px;border:none;padding:0;background:var(--surface);color:var(--ink);font-size:12px;font-weight:500;letter-spacing:.1em;
   transition:top .45s cubic-bezier(.3,1.25,.5,1),height .45s cubic-bezier(.3,1.25,.5,1),border-radius .45s ease,background-color .3s ease,color .3s ease,opacity .25s ease}
 .qopt span{display:block;transition:opacity .2s ease}
 .qopt.shut span{opacity:0}
@@ -222,14 +223,16 @@ h1{margin:0;font-size:24px;font-weight:700;letter-spacing:.06em;white-space:nowr
 .future{padding:8px 24px 30px;text-align:center;font-size:12px;letter-spacing:.1em;line-height:1.8;color:var(--muted)}
 
 /* year */
-.ysum{position:relative;height:131px;margin-top:15px}
-.ysum .circ{position:absolute;left:50%;top:0;width:130px;height:130px;margin-left:-10.3px;border-radius:50%;background:var(--surface);transition:background-color .5s ease}
-.ysum .yfl{position:absolute;left:50%;top:2.8px;width:126px;height:126.6px;margin-left:-119.7px}
-.ysum .yfl svg{width:100%;height:100%;display:block;overflow:visible}
-.ysum .yv{position:absolute;width:130px;text-align:center;line-height:1}
-.yv .n{font-size:24px;font-weight:600;letter-spacing:.1em}
-.yv .u{font-size:22px;font-weight:600;letter-spacing:.1em}
-.yv .l{display:block;margin-top:9px;font-size:11px;font-weight:500;letter-spacing:.1em}
+/* three stats in a row (0.82 of the old size): flower over circle over pebble */
+.ysum{position:relative;height:107px;margin-top:15px}
+.ysum .peb{position:absolute;left:50%;top:0;width:106px;height:106px;margin-left:37.9px}
+.ysum .circ{position:absolute;left:50%;top:0;width:106.6px;height:106.6px;margin-left:-54.7px;border-radius:50%;background:var(--surface);transition:background-color .5s ease}
+.ysum .yfl{position:absolute;left:50%;top:1.8px;width:103.3px;height:103.8px;margin-left:-144px}
+.ysum .yfl svg,.ysum .peb svg{width:100%;height:100%;display:block;overflow:visible}
+.ysum .yv{position:absolute;top:33px;width:106px;text-align:center;line-height:1}
+.yv .n{font-size:20px;font-weight:600;letter-spacing:.1em}
+.yv .u{font-size:18px;font-weight:600;letter-spacing:.1em}
+.yv .l{display:block;margin-top:8px;font-size:11px;font-weight:500;letter-spacing:.1em}
 .ynav{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;margin:4px 8px -4px}
 .ynum{font-size:20px;font-weight:600;letter-spacing:.06em;text-align:center}
 .ylist{display:flex;flex-direction:column;gap:16px}
@@ -322,11 +325,15 @@ const PH = {
   lut: { name: '黃體期', color: '#b1c45f', glow: '#ffed9f' }
 };
 const PINK = '#f48292', YELLOW = '#fcb454';
+const POOP_STAT = '#c9a27e', POOP_ON_PINK = '#7a5640';
+// the bowel stat's shape: a soft pebble
+const P_PEBBLE = 'M106.80 53.00 L106.82 55.18 L106.73 57.36 L106.54 59.54 L106.23 61.71 L105.81 63.86 L105.28 66.00 L104.64 68.11 L103.88 70.18 L103.00 72.22 L102.02 74.21 L100.93 76.15 L99.74 78.04 L98.44 79.86 L97.04 81.61 L95.56 83.30 L93.98 84.90 L92.32 86.43 L90.59 87.87 L88.78 89.23 L86.91 90.50 L84.99 91.68 L83.02 92.78 L81.01 93.79 L78.96 94.72 L76.88 95.56 L74.77 96.32 L72.65 97.01 L70.50 97.61 L68.34 98.15 L66.17 98.61 L63.99 99.01 L61.80 99.33 L59.61 99.59 L57.41 99.78 L55.21 99.91 L53.00 99.98 L50.79 99.98 L48.58 99.93 L46.36 99.80 L44.15 99.59 L41.94 99.31 L39.73 98.94 L37.55 98.48 L35.38 97.93 L33.23 97.29 L31.11 96.55 L29.04 95.71 L27.01 94.78 L25.03 93.74 L23.11 92.61 L21.25 91.39 L19.47 90.07 L17.77 88.67 L16.15 87.19 L14.63 85.63 L13.19 84.00 L11.84 82.30 L10.59 80.55 L9.44 78.75 L8.37 76.91 L7.40 75.03 L6.51 73.12 L5.70 71.18 L4.98 69.22 L4.33 67.24 L3.75 65.24 L3.24 63.24 L2.80 61.21 L2.42 59.18 L2.11 57.13 L1.86 55.07 L1.66 53.00 L1.52 50.91 L1.44 48.81 L1.43 46.70 L1.49 44.57 L1.64 42.44 L1.89 40.29 L2.22 38.15 L2.67 36.00 L3.22 33.87 L3.89 31.75 L4.68 29.66 L5.59 27.60 L6.63 25.59 L7.80 23.64 L9.11 21.75 L10.53 19.94 L12.09 18.22 L13.76 16.59 L15.54 15.07 L17.43 13.67 L19.41 12.38 L21.47 11.22 L23.60 10.18 L25.79 9.27 L28.02 8.48 L30.29 7.82 L32.59 7.27 L34.89 6.84 L37.21 6.52 L39.51 6.30 L41.81 6.18 L44.10 6.15 L46.36 6.19 L48.60 6.31 L50.81 6.49 L53.00 6.73 L55.16 7.01 L57.31 7.34 L59.43 7.72 L61.53 8.14 L63.61 8.60 L65.67 9.12 L67.72 9.68 L69.76 10.28 L71.78 10.94 L73.78 11.65 L75.77 12.42 L77.74 13.24 L79.69 14.13 L81.61 15.08 L83.51 16.11 L85.37 17.20 L87.20 18.37 L88.97 19.62 L90.70 20.95 L92.36 22.35 L93.96 23.84 L95.49 25.40 L96.94 27.03 L98.30 28.73 L99.57 30.50 L100.76 32.34 L101.84 34.23 L102.82 36.18 L103.70 38.17 L104.47 40.21 L105.13 42.28 L105.68 44.38 L106.12 46.51 L106.45 48.66 L106.68 50.83Z';
 const OV_DEEP = '#f99746';   // predicted ovulation on the yellow card
 const ITEMS = [
   { k: 'flow', label: '月經量', color: PINK, opts: ['量少', '中等', '量多'] },
   { k: 'spot', label: '其他出血', color: YELLOW, opts: ['量少', '量多'] },
-  { k: 'mucus', label: '分泌物', color: '#adaca5', opts: ['量少', '量多', '異常'] }
+  { k: 'mucus', label: '分泌物', color: '#adaca5', opts: ['量少', '量多', '異常'] },
+  { k: 'poop', label: '排便', color: 'var(--poop)', opts: ['偏硬', '正常', '偏軟'] }
 ];
 const DOW = ['日', '一', '二', '三', '四', '五', '六'];
 const MONTH_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -362,7 +369,7 @@ function Icon({ name }) {
 // small flower with a round hole; grey bud when nothing is recorded
 function Bud({ color, size, open }) {
   return html`<span aria-hidden="true" className=${open ? 'flower-open' : ''} style=${{ display: 'flex', width: size + 'px', height: size + 'px' }}
-    dangerouslySetInnerHTML=${{ __html: '<svg viewBox="3.8 3.69 27.41 27.63" width="' + size + '" height="' + size + '" style="overflow:visible"><path fill="' + color + '" style="transition:fill .35s ease" d="' + P_BUD + '"/></svg>' }}></span>`;
+    dangerouslySetInnerHTML=${{ __html: '<svg viewBox="3.8 3.69 27.41 27.63" width="' + size + '" height="' + size + '" style="overflow:visible"><path style="fill:' + color + ';transition:fill .35s ease" d="' + P_BUD + '"/></svg>' }}></span>`;
 }
 // the "next flower" in the line under the cards: the logo shape in the next phase's colour
 function NextFlower({ color }) {
@@ -476,12 +483,12 @@ function cycleRows(m, year) {
 const DATA_KEY = 'blossom:data';
 const UI_KEY = 'blossom:ui';
 // semantic version: big rework . new feature . small fix
-const VERSION = { label: '1.3.4', date: '2026.12.01' };
+const VERSION = { label: '1.4.0', date: '2026.12.23' };
 const DEFAULT_SETTINGS = { mode: 'auto', period: 5, cycle: 28 };
 function seedData() { return { v: 1, theme: null, lastBackup: null, periods: [], logs: {}, settings: Object.assign({}, DEFAULT_SETTINGS) }; }
 function cleanLog(l) {
   const o = {};
-  ['flow', 'spot', 'mucus'].forEach(k => { if (l && l[k]) o[k] = l[k]; });
+  ['flow', 'spot', 'mucus', 'poop'].forEach(k => { if (l && l[k]) o[k] = l[k]; });
   if (l && l.note && String(l.note).trim()) o.note = String(l.note);
   return Object.keys(o).length ? o : null;
 }
@@ -668,7 +675,7 @@ function WeekStrip({ m, sel, setSel, today, cardPhase, onMark, pop }) {
       <span className="wd">${DOW[parseYmd(d).getDay()]}</span>
       <span key=${popped ? 'p' + pop.n : 'c'} className=${'dot-c' + (popped ? ' pop' : '')} style=${{ background: look ? look.bg : 'transparent', boxShadow: ring || 'none' }}></span>
       <span className="num" style=${{ color: look ? look.fg : '#ffffff' }}>${+d.slice(8)}</span>
-      ${m.logs[d] && html`<span className="mk" style=${m.logs[d].flow || m.logs[d].spot || m.logs[d].mucus ? null : { background: 'transparent', boxShadow: 'inset 0 0 0 1.1px #fff' }}></span>`}
+      ${m.logs[d] && html`<span className="mk" style=${m.logs[d].flow || m.logs[d].spot || m.logs[d].mucus || m.logs[d].poop ? null : { background: 'transparent', boxShadow: 'inset 0 0 0 1.1px #fff' }}></span>`}
     </button>`);
   }
   return html`<${React.Fragment}>
@@ -712,8 +719,8 @@ function QuickCard({ item, value, open, onOpen, onClose, onPick, disabled, bloom
       const on = value === i + 1;
       let st;
       if (stage === 'open') st = { top: geo[i][0] + 'px', height: geo[i][1] + 'px', borderRadius: geo[i][1] / 2 + 'px', transitionDelay: (i * 0.06) + 's' };
-      else if (stage === 'shut') st = { top: '0px', height: '115px', borderRadius: '45px', opacity: i === 0 ? 1 : 0, transitionDuration: '0s' };
-      else st = { top: '0px', height: '115px', borderRadius: '45px', opacity: stage === 'fade' ? 0 : 1, transitionDelay: stage === 'fade' ? '0s' : ((n - 1 - i) * 0.06) + 's' };
+      else if (stage === 'shut') st = { top: '0px', height: '115px', borderRadius: '37.5px', opacity: i === 0 ? 1 : 0, transitionDuration: '0s' };
+      else st = { top: '0px', height: '115px', borderRadius: '37.5px', opacity: stage === 'fade' ? 0 : 1, transitionDelay: stage === 'fade' ? '0s' : ((n - 1 - i) * 0.06) + 's' };
       return html`<button key=${o} className=${'qopt bl' + (stage === 'open' ? '' : ' shut')} aria-pressed=${on ? 'true' : 'false'} tabIndex=${stage === 'open' ? 0 : -1}
         style=${Object.assign(st, { background: on && stage === 'open' ? item.color : 'var(--surface)', color: on && stage === 'open' ? '#fff' : 'var(--ink)', zIndex: n - i, pointerEvents: stage === 'open' ? 'auto' : 'none' })}
         onClick=${() => onPick(on ? null : i + 1)}><span>${o}</span></button>`;
@@ -844,14 +851,15 @@ function RecordRows({ store, date, disabled, showToast }) {
           </button>`}
     </div>`);
   });
-  rows.push(html`<div key="s3" className="rsep" style=${{ '--i': 3 }}></div>`);
+  const NI = ITEMS.length;
+  rows.push(html`<div key=${'s' + NI} className="rsep" style=${{ '--i': NI }}></div>`);
   rows.push(edit === 'note'
-    ? html`<div key="note" className="rrow noteopen" style=${{ '--i': 3 }}>
+    ? html`<div key="note" className="rrow noteopen" style=${{ '--i': NI }}>
         <button className="rlabel" onClick=${saveNote}>備註</button>
         <textarea className="rnote" rows="3" autoFocus value=${note} placeholder="今天的身體狀況..." maxLength=${200}
           onChange=${e => typeNote(e.target.value)} onBlur=${saveNote}></textarea>
       </div>`
-    : html`<div key="note" className="rrow" style=${{ '--i': 3 }}>
+    : html`<div key="note" className="rrow" style=${{ '--i': NI }}>
         <button className="rlabel" onClick=${() => toggle('note')} disabled=${disabled}>備註</button>
         <button className="rval" disabled=${disabled} aria-label=${'備註：' + (log.note || '還沒寫')} onClick=${() => toggle('note')}>
           <span className="rtext">${log.note || ''}</span>
@@ -910,17 +918,23 @@ function Month({ store, today, toggleTheme, openSettings, view, setView, mOff, s
     if (solid) { bg = PINK; fg = '#fff'; }
     else if (info && info.per === 'pred') bg = hexA(PINK, .2);
     else if (info && info.ovu) bg = hexA(YELLOW, .3);
-    // one dot per day: other bleeding first, then flow, then discharge; a note alone gets an outline dot; white on a solid pink day
-    let dot = null;
+    // dots in a centred row, told apart by colour: bleeding (other bleeding wins over flow) → discharge → bowel;
+    // a note alone gets an outline dot; on a solid pink day bleeding/discharge are white and bowel is dark brown
+    let dots = null;
     if (l) {
-      const c = l.spot ? YELLOW : l.flow ? PINK : l.mucus ? '#adaca5' : null;
-      dot = c ? { background: solid ? '#fff' : c } : { border: '1.1px solid ' + (solid ? '#fff' : '#adaca5') };
+      const wh = c => ({ background: solid ? '#fff' : c });
+      dots = [
+        l.spot ? wh(YELLOW) : l.flow ? wh(PINK) : null,
+        l.mucus ? wh('#adaca5') : null,
+        l.poop ? { background: solid ? POOP_ON_PINK : 'var(--poop)' } : null
+      ].filter(Boolean);
+      if (!dots.length) dots = [{ border: '1.1px solid ' + (solid ? '#fff' : '#adaca5') }];
     }
     const isSel = d === mSel, isT = d === today;
     const popped = pop && pop.d === d;
     days.push(html`<button key=${d + (popped ? pop.n : '')} className=${'cday' + (isSel ? ' sel' : '') + (isT && !isSel ? ' today' : '') + (popped ? ' pop' : '')}
       style=${{ background: bg, color: fg }} aria-label=${mdZh(d) + (isT ? '，今天' : '') + (isSel ? '，選取中，再點一下標記或取消經期' : '')} aria-pressed=${isSel ? 'true' : 'false'}
-      onClick=${() => isSel ? markDay(d) : setMSel(d)}>${dd}${dot && html`<span className="mk" style=${dot}></span>`}</button>`);
+      onClick=${() => isSel ? markDay(d) : setMSel(d)}>${dd}${dots && dots.map((st, i) => html`<span key=${i} className="mk" style=${Object.assign({ marginLeft: (-2.1 + (i - (dots.length - 1) / 2) * 6.6) + 'px' }, st)}></span>`)}</button>`);
   }
   const selInfo = dayInfo(m, mSel);
   let futureText = '這天還沒到，還不能記錄哦';
@@ -961,6 +975,16 @@ function Year({ store, today, toggleTheme, openSettings, view, setView, year, se
   const rows = cycleRows(m, year);
   const avgP = m.avgPeriod != null ? Math.round(m.avgPeriod) : null;
   const avgC = m.avgCycle != null ? Math.round(m.avgCycle) : null;
+  // bowel: every how many days, over the last 30 days (or since the first bowel record); days without a record count as none
+  const poopGap = (() => {
+    const pd = Object.keys(m.logs).filter(k => m.logs[k].poop && k <= today).sort();
+    if (!pd.length) return null;
+    const from = pd[0] > addD(today, -29) ? pd[0] : addD(today, -29);
+    const n = pd.filter(k => k >= from).length;
+    if (!n) return null;
+    const span = Math.round((parseYmd(today) - parseYmd(from)) / 864e5) + 1;
+    return (span / n).toFixed(1);
+  })();
   const spotText = r => {
     const parts = ['early', 'mid', 'late'].filter(k => r.cls[k]).map(k => CLASS_ZH[k] + ' ' + r.cls[k] + ' 天');
     return parts.join('・');
@@ -972,14 +996,19 @@ function Year({ store, today, toggleTheme, openSettings, view, setView, year, se
         ${VIEWS.map((v, i) => html`<button key=${v} className="tab bl" aria-pressed=${view === v ? 'true' : 'false'} onClick=${() => setView(v)}>${['Main', 'Month', 'Year'][i]}</button>`)}
       </nav>
     </div>
-    <div className="ysum" aria-label=${'平均經期 ' + (avgP || '—') + ' 天，平均週期 ' + (avgC || '—') + ' 天'}>
+    <div className="ysum" aria-label=${'平均經期 ' + (avgP || '—') + ' 天，平均週期 ' + (avgC || '—') + ' 天，排便週期 ' + (poopGap || '—') + ' 天'}>
+      <div className="peb" dangerouslySetInnerHTML=${{ __html: '<svg viewBox="0 0 106 106"><path fill="' + POOP_STAT + '" d="' + P_PEBBLE + '"/></svg>' }}></div>
+      <div className="yv" style=${{ left: 'calc(50% + 37.9px)', color: '#fff' }}>
+        <span className="n">${poopGap || '—'}</span><span className="u">天</span>
+        <span className="l">排便週期</span>
+      </div>
       <div className="circ"></div>
-      <div className="yv" style=${{ left: 'calc(50% - 10.3px)', top: '44px' }}>
+      <div className="yv" style=${{ left: 'calc(50% - 54.4px)' }}>
         <span className="n" style=${{ color: PINK }}>${avgC || '—'}</span><span className="u" style=${{ color: PINK }}>天</span>
         <span className="l">平均週期</span>
       </div>
       <div className="yfl" dangerouslySetInnerHTML=${{ __html: '<svg viewBox="67.8 203.34 126 126.61"><path fill="' + PINK + '" d="' + P_YEAR + '"/></svg>' }}></div>
-      <div className="yv" style=${{ left: 'calc(50% - 121.7px)', top: '44px', color: '#fff' }}>
+      <div className="yv" style=${{ left: 'calc(50% - 145.4px)', color: '#fff' }}>
         <span className="n">${avgP || '—'}</span><span className="u">天</span>
         <span className="l">平均經期</span>
       </div>
